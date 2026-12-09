@@ -1,0 +1,709 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --zenova-primary: #2563eb;
+    --zenova-secondary: #7c3aed;
+    --zenova-accent: #38bdf8;
+    --zenova-primary-glow: rgba(37, 99, 235, 0.45);
+    --zenova-focus-ring: rgba(37, 99, 235, 0.24);
+    --zenova-ticker-start: #071236;
+    --zenova-ticker-end: #3b1464;
+
+    /* Typography & Geometry */
+    --zenova-font-sans: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    --zenova-font-display: 'Outfit', 'Cairo', sans-serif;
+    --zenova-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --zenova-radius-card: 24px;
+    --zenova-radius-subcard: 18px;
+    --zenova-radius-input: 14px;
+    --zenova-radius-btn: 14px;
+
+    /* Default Dark Mode Tokens (3D Spatial Glass) */
+    --zenova-bg: #050814;
+    --zenova-backdrop:
+      radial-gradient(circle at 86% 10%, color-mix(in srgb, var(--zenova-primary) 22%, transparent), transparent 44%),
+      radial-gradient(circle at 12% 85%, color-mix(in srgb, var(--zenova-secondary) 20%, transparent), transparent 46%),
+      linear-gradient(170deg, rgba(5, 8, 20, 0.88) 0%, rgba(8, 12, 28, 0.84) 100%);
+    --zenova-surface: linear-gradient(155deg, rgba(19, 28, 56, 0.84) 0%, rgba(11, 16, 36, 0.78) 100%);
+    --zenova-surface-strong: linear-gradient(160deg, rgba(25, 36, 70, 0.92) 0%, rgba(14, 21, 44, 0.90) 100%);
+    --zenova-surface-inset: rgba(5, 9, 22, 0.62);
+    --zenova-surface-subtle: rgba(255, 255, 255, 0.055);
+    --zenova-border: color-mix(in srgb, var(--zenova-primary) 26%, rgba(255, 255, 255, 0.14));
+    --zenova-border-strong: color-mix(in srgb, var(--zenova-primary) 46%, rgba(255, 255, 255, 0.22));
+    --zenova-rim-highlight: rgba(255, 255, 255, 0.15);
+    --zenova-rim-bottom: rgba(2, 6, 23, 0.65);
+    --zenova-text: #f1f5f9;
+    --zenova-muted: #94a3b8;
+    --zenova-shadow-3d:
+      0 22px 48px -18px rgba(2, 6, 23, 0.78),
+      0 8px 20px -8px rgba(2, 6, 23, 0.45),
+      inset 0 1px 0 var(--zenova-rim-highlight),
+      inset 0 -1px 0 var(--zenova-rim-bottom);
+    --zenova-shadow-sub:
+      0 10px 26px -10px rgba(2, 6, 23, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --zenova-inset-shadow: inset 0 2px 6px rgba(2, 6, 23, 0.55), 0 1px 0 rgba(255, 255, 255, 0.05);
+    --zenova-menu-bg: rgba(13, 19, 40, 0.97);
+    --zenova-option-bg: #0f172a;
+    --zenova-option-text: #f1f5f9;
+  }
+
+  /* Light Mode Palette — Crisp legibility, smooth luminous 3D depth */
+  html.light {
+    --zenova-bg: #dbe5f3;
+    --zenova-backdrop:
+      radial-gradient(circle at 86% 10%, color-mix(in srgb, var(--zenova-primary) 13%, transparent), transparent 44%),
+      radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--zenova-secondary) 11%, transparent), transparent 46%),
+      linear-gradient(155deg, #dce6f4 0%, #eaf0fa 52%, #e3e7f7 100%);
+    --zenova-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 246, 254, 0.88) 100%);
+    --zenova-surface-strong: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(235, 242, 252, 0.94) 100%);
+    --zenova-surface-inset: rgba(255, 255, 255, 0.88);
+    --zenova-surface-subtle: rgba(15, 23, 42, 0.045);
+    --zenova-border: color-mix(in srgb, var(--zenova-primary) 20%, rgba(15, 23, 42, 0.12));
+    --zenova-border-strong: color-mix(in srgb, var(--zenova-primary) 42%, rgba(15, 23, 42, 0.2));
+    --zenova-rim-highlight: rgba(255, 255, 255, 0.98);
+    --zenova-rim-bottom: rgba(148, 163, 184, 0.25);
+    --zenova-text: #0f172a;
+    --zenova-muted: #475569;
+    --zenova-shadow-3d:
+      0 20px 44px -18px rgba(15, 23, 42, 0.16),
+      0 6px 16px -6px color-mix(in srgb, var(--zenova-primary) 12%, rgba(15, 23, 42, 0.08)),
+      inset 0 1px 0 var(--zenova-rim-highlight),
+      inset 0 -1px 0 var(--zenova-rim-bottom);
+    --zenova-shadow-sub:
+      0 10px 24px -12px rgba(15, 23, 42, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    --zenova-inset-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.07), 0 1px 0 rgba(255, 255, 255, 0.95);
+    --zenova-menu-bg: rgba(255, 255, 255, 0.98);
+    --zenova-option-bg: #ffffff;
+    --zenova-option-text: #0f172a;
+  }
+
+  /* ==============================================================
+     4 Selectable Modern Design Models (Light & Dark compatible)
+     ============================================================== */
+
+  /* Model 2: Neo-Luxe Sculpted (rich dual-bevel executive surfaces) */
+  html[data-design='neo-luxe'] {
+    --zenova-radius-card: 26px;
+    --zenova-radius-subcard: 20px;
+    --zenova-radius-input: 16px;
+    --zenova-radius-btn: 15px;
+    --zenova-surface: linear-gradient(155deg, rgba(24, 34, 68, 0.93) 0%, rgba(11, 16, 35, 0.95) 100%);
+    --zenova-surface-strong: linear-gradient(155deg, rgba(31, 43, 84, 0.97) 0%, rgba(15, 22, 46, 0.97) 100%);
+    --zenova-shadow-3d:
+      0 26px 56px -16px rgba(2, 6, 23, 0.88),
+      0 12px 24px -10px color-mix(in srgb, var(--zenova-primary) 26%, transparent),
+      inset 0 2px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -3px 0 rgba(2, 6, 23, 0.65);
+  }
+  html.light[data-design='neo-luxe'] {
+    --zenova-surface: linear-gradient(155deg, #ffffff 0%, #edf3fc 100%);
+    --zenova-surface-strong: linear-gradient(155deg, #ffffff 0%, #e4ecf9 100%);
+    --zenova-shadow-3d:
+      0 24px 50px -16px rgba(15, 23, 42, 0.19),
+      0 10px 22px -10px color-mix(in srgb, var(--zenova-primary) 20%, transparent),
+      inset 0 2px 0 #ffffff,
+      inset 0 -3px 0 rgba(148, 163, 184, 0.34);
+  }
+
+  /* Model 3: Aurora Luminous Depth (atmospheric glowing rim gradients) */
+  html[data-design='aurora-depth'] {
+    --zenova-radius-card: 28px;
+    --zenova-radius-subcard: 20px;
+    --zenova-radius-input: 16px;
+    --zenova-radius-btn: 16px;
+    --zenova-border: color-mix(in srgb, var(--zenova-accent) 40%, color-mix(in srgb, var(--zenova-secondary) 32%, transparent));
+    --zenova-backdrop:
+      radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--zenova-accent) 20%, transparent), transparent 44%),
+      radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--zenova-secondary) 26%, transparent), transparent 46%),
+      radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--zenova-primary) 24%, transparent), transparent 48%),
+      rgba(5, 8, 22, 0.88);
+    --zenova-shadow-3d:
+      0 24px 52px -14px color-mix(in srgb, var(--zenova-secondary) 34%, rgba(2, 6, 23, 0.82)),
+      0 0 0 1px color-mix(in srgb, var(--zenova-accent) 18%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  html.light[data-design='aurora-depth'] {
+    --zenova-border: color-mix(in srgb, var(--zenova-primary) 32%, color-mix(in srgb, var(--zenova-secondary) 24%, transparent));
+    --zenova-backdrop:
+      radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--zenova-accent) 18%, transparent), transparent 44%),
+      radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--zenova-secondary) 14%, transparent), transparent 46%),
+      linear-gradient(150deg, #dde9fb 0%, #efeaff 54%, #dff4fb 100%);
+    --zenova-shadow-3d:
+      0 22px 46px -14px color-mix(in srgb, var(--zenova-primary) 20%, rgba(15, 23, 42, 0.14)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  }
+
+  /* Model 4: Precision Architect (clean architectural micro-bevel clarity) */
+  html[data-design='architect-minimal'] {
+    --zenova-radius-card: 18px;
+    --zenova-radius-subcard: 14px;
+    --zenova-radius-input: 12px;
+    --zenova-radius-btn: 12px;
+    --zenova-surface: rgba(14, 19, 34, 0.92);
+    --zenova-surface-strong: rgba(20, 27, 46, 0.97);
+    --zenova-border: rgba(148, 163, 184, 0.22);
+    --zenova-shadow-3d:
+      0 14px 32px -12px rgba(2, 6, 23, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  html.light[data-design='architect-minimal'] {
+    --zenova-backdrop: linear-gradient(180deg, #e7edf6 0%, #f1f5fb 100%);
+    --zenova-surface: rgba(255, 255, 255, 0.97);
+    --zenova-surface-strong: #ffffff;
+    --zenova-border: rgba(15, 23, 42, 0.12);
+    --zenova-shadow-3d:
+      0 12px 28px -10px rgba(15, 23, 42, 0.11),
+      inset 0 1px 0 #ffffff;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--zenova-font-sans);
+    background-color: var(--zenova-bg);
+    color: var(--zenova-text);
+    overscroll-behavior: none;
+  }
+
+  input,
+  textarea,
+  select {
+    color: var(--zenova-text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--zenova-muted);
+    opacity: 0.8;
+  }
+
+  select option {
+    background-color: var(--zenova-option-bg);
+    color: var(--zenova-option-text);
+  }
+}
+
+.font-display {
+  font-family: var(--zenova-font-display);
+}
+
+.font-mono-num {
+  font-family: var(--zenova-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.zenova-muted {
+  color: var(--zenova-muted);
+}
+
+#zenova-xr-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+html.light body:not(.xr-interactive-mode) #zenova-xr-stage {
+  opacity: 0.12;
+}
+
+#zenova-xr-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+body.xr-interactive-mode #zenova-xr-stage {
+  pointer-events: auto;
+  z-index: 40;
+  opacity: 1 !important;
+}
+
+body.xr-interactive-mode #zenova-app {
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+#XRButtonWrapper {
+  position: fixed;
+  bottom: 56px;
+  right: 20px;
+  z-index: 45;
+  display: none;
+  pointer-events: none;
+}
+
+body.xr-interactive-mode #XRButtonWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+#XRButtonWrapper > * {
+  pointer-events: auto;
+}
+
+.XRButton {
+  background: linear-gradient(135deg, var(--zenova-primary) 0%, var(--zenova-secondary) 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    0 12px 28px -6px var(--zenova-primary-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+#zenova-app {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  background: var(--zenova-backdrop);
+  color: var(--zenova-text);
+  transition: opacity 0.25s ease, background 0.25s ease, color 0.2s ease;
+}
+
+/* ==============================================================
+   Semi-3D Elevated Surfaces, Cards, and Buttons
+   ============================================================== */
+
+.zenova-glass {
+  background: var(--zenova-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--zenova-border);
+  box-shadow: var(--zenova-shadow-3d);
+  color: var(--zenova-text);
+}
+
+.zenova-glass-strong {
+  background: var(--zenova-surface-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--zenova-border);
+  box-shadow: var(--zenova-shadow-sub);
+  color: var(--zenova-text);
+}
+
+.zenova-card-3d {
+  border-radius: var(--zenova-radius-card);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.zenova-subcard-3d {
+  border-radius: var(--zenova-radius-subcard);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zenova-hover-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--zenova-border-strong);
+}
+
+.zenova-gradient-text {
+  background: linear-gradient(135deg, var(--zenova-accent) 0%, var(--zenova-primary) 48%, var(--zenova-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .zenova-gradient-text {
+  background: linear-gradient(135deg, var(--zenova-primary) 0%, var(--zenova-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zenova-glow-btn {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--zenova-primary) 88%, #ffffff) 0%, var(--zenova-primary) 42%, var(--zenova-secondary) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--zenova-radius-btn);
+  box-shadow:
+    0 12px 26px -8px var(--zenova-primary-glow),
+    0 3px 0 0 color-mix(in srgb, var(--zenova-secondary) 68%, #020617),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.zenova-glow-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px -6px var(--zenova-primary-glow),
+    0 4px 0 0 color-mix(in srgb, var(--zenova-secondary) 68%, #020617),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.zenova-glow-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 6px 16px -6px var(--zenova-primary-glow),
+    0 1px 0 0 color-mix(in srgb, var(--zenova-secondary) 68%, #020617),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.zenova-btn-3d {
+  background: var(--zenova-surface-strong);
+  color: var(--zenova-text);
+  border: 1px solid var(--zenova-border);
+  border-radius: var(--zenova-radius-btn);
+  box-shadow:
+    0 6px 14px -8px rgba(2, 6, 23, 0.4),
+    0 2px 0 0 var(--zenova-rim-bottom),
+    inset 0 1px 0 var(--zenova-rim-highlight);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.zenova-btn-3d:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--zenova-border-strong);
+}
+
+.zenova-btn-3d:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.zenova-nav-pill {
+  color: var(--zenova-text);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.zenova-nav-pill:hover {
+  background: var(--zenova-surface-subtle);
+  border-color: var(--zenova-border);
+}
+
+.zenova-nav-pill.is-active {
+  background: linear-gradient(135deg, var(--zenova-primary) 0%, var(--zenova-secondary) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 8px 18px -6px var(--zenova-primary-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ==============================================================
+   Sleek Unified Inputs, Textareas & File Inputs
+   ============================================================== */
+
+.zenova-input,
+.zenova-textarea {
+  width: 100%;
+  background: var(--zenova-surface-inset);
+  color: var(--zenova-text);
+  border: 1px solid var(--zenova-border);
+  border-radius: var(--zenova-radius-input);
+  box-shadow: var(--zenova-inset-shadow);
+  padding: 0.625rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.zenova-input-sm {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+.zenova-textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.zenova-input:focus,
+.zenova-textarea:focus {
+  border-color: var(--zenova-primary);
+  box-shadow:
+    var(--zenova-inset-shadow),
+    0 0 0 3px var(--zenova-focus-ring);
+}
+
+.zenova-file-input {
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--zenova-muted);
+}
+
+.zenova-file-input::file-selector-button {
+  margin-inline-end: 0.75rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, var(--zenova-primary) 0%, var(--zenova-secondary) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -6px var(--zenova-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: filter 0.16s ease, transform 0.16s ease;
+}
+
+.zenova-file-input::file-selector-button:hover {
+  filter: brightness(1.08);
+}
+
+/* ==============================================================
+   Unified Custom Dropdown Menu Across All Tabs
+   ============================================================== */
+
+.zenova-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.zenova-dropdown.w-full {
+  display: block;
+  width: 100%;
+}
+
+.zenova-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.55rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--zenova-surface-strong);
+  color: var(--zenova-text);
+  border: 1px solid var(--zenova-border);
+  border-radius: var(--zenova-radius-input);
+  box-shadow:
+    0 8px 18px -10px rgba(2, 6, 23, 0.45),
+    0 2px 0 0 var(--zenova-rim-bottom),
+    inset 0 1px 0 var(--zenova-rim-highlight);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.zenova-dropdown-trigger-compact {
+  min-height: 2.15rem;
+  padding: 0.36rem 0.72rem;
+  font-size: 0.75rem;
+}
+
+.zenova-dropdown-trigger:hover {
+  border-color: var(--zenova-border-strong);
+}
+
+.zenova-dropdown.is-open .zenova-dropdown-trigger {
+  border-color: var(--zenova-primary);
+  box-shadow:
+    0 0 0 3px var(--zenova-focus-ring),
+    0 10px 22px -10px var(--zenova-primary-glow),
+    inset 0 1px 0 var(--zenova-rim-highlight);
+}
+
+.zenova-dropdown-chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--zenova-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.zenova-dropdown.is-open .zenova-dropdown-chevron {
+  transform: rotate(180deg);
+  color: var(--zenova-primary);
+}
+
+.zenova-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  min-width: 100%;
+  width: max-content;
+  max-width: min(92vw, 340px);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 60;
+  padding: 0.35rem;
+  background: var(--zenova-menu-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--zenova-border-strong);
+  border-radius: 16px;
+  box-shadow:
+    0 22px 48px -12px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 var(--zenova-rim-highlight);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.zenova-dropdown.is-open .zenova-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.zenova-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--zenova-text);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.zenova-dropdown-item:hover {
+  background: color-mix(in srgb, var(--zenova-primary) 13%, transparent);
+}
+
+.zenova-dropdown-item.is-selected {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--zenova-primary) 22%, transparent), color-mix(in srgb, var(--zenova-secondary) 18%, transparent));
+  color: var(--zenova-primary);
+  font-weight: 700;
+}
+
+html.dark .zenova-dropdown-item.is-selected {
+  color: var(--zenova-accent);
+}
+
+.zenova-dropdown-check {
+  opacity: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.zenova-dropdown-item.is-selected .zenova-dropdown-check {
+  opacity: 1;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.zenova-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Smooth continuous bottom ticker marquee */
+@keyframes zenovaTickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.zenova-ticker-bar {
+  background: linear-gradient(
+    90deg,
+    var(--zenova-ticker-start) 0%,
+    color-mix(in srgb, var(--zenova-primary) 55%, var(--zenova-ticker-start)) 38%,
+    var(--zenova-ticker-end) 75%,
+    var(--zenova-ticker-start) 100%
+  );
+  border-top: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow:
+    0 -8px 26px -6px rgba(15, 23, 42, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.zenova-ticker-viewport {
+  overflow: hidden;
+  direction: ltr;
+  mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+}
+
+.zenova-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: zenovaTickerScroll var(--zenova-ticker-duration, 34s) linear infinite;
+}
+
+.zenova-ticker-bar:hover .zenova-ticker-track,
+.zenova-ticker-bar:focus-within .zenova-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zenova-ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .zenova-hover-lift:hover,
+  .zenova-glow-btn:hover,
+  .zenova-btn-3d:hover {
+    transform: none;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--zenova-primary) 42%, transparent);
+  border-radius: 9999px;
+}
+
+@media print {
+  #zenova-xr-stage,
+  #XRButtonWrapper,
+  header,
+  footer,
+  .zenova-ticker-bar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .zenova-glass,
+  .zenova-glass-strong {
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+}

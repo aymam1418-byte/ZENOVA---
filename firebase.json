@@ -1,0 +1,27 @@
+{
+  "firestore": {
+    "database": "ai-studio-41afc06c-f6b6-4a5f-9832-334d5033983d",
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "src/**",
+      "server.ts",
+      "security_spec.md",
+      "firebase-blueprint.json"
+    ],
+    "predeploy": [
+      "npm run build"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

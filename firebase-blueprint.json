@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "DeveloperProfile": {
+      "title": "DeveloperProfile",
+      "description": "Public developer profile and portfolio configuration managed from ZENOVA Admin Panel.",
+      "type": "object",
+      "properties": {
+        "fullNameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fullNameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "headlineAr": { "type": "string", "maxLength": 200 },
+        "headlineEn": { "type": "string", "maxLength": 200 },
+        "bioAr": { "type": "string", "maxLength": 4000 },
+        "bioEn": { "type": "string", "maxLength": 4000 },
+        "storyAr": { "type": "string", "maxLength": 4000 },
+        "storyEn": { "type": "string", "maxLength": 4000 },
+        "interestsAr": { "type": "string", "maxLength": 2000 },
+        "interestsEn": { "type": "string", "maxLength": 2000 },
+        "visionAr": { "type": "string", "maxLength": 2500 },
+        "visionEn": { "type": "string", "maxLength": 2500 },
+        "missionAr": { "type": "string", "maxLength": 2500 },
+        "missionEn": { "type": "string", "maxLength": 2500 },
+        "photoUrl": { "type": "string", "maxLength": 2000 },
+        "photoStoragePath": { "type": "string", "maxLength": 500 },
+        "cvUrl": { "type": "string", "maxLength": 2000 },
+        "cvFileName": { "type": "string", "maxLength": 250 },
+        "cvStoragePath": { "type": "string", "maxLength": 500 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "linkedinUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "visibleSections": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullNameAr", "fullNameEn", "updatedBy", "updatedAt"]
+    },
+    "DeveloperQualification": {
+      "title": "DeveloperQualification",
+      "description": "Academic qualification entry for the developer profile.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "institution": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "major": { "type": "string", "maxLength": 180 },
+        "year": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "fileName": { "type": "string", "maxLength": 250 },
+        "fileType": { "type": "string", "maxLength": 80 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "institution", "visible", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DeveloperCertificate": {
+      "title": "DeveloperCertificate",
+      "description": "Training course or professional certificate entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "issuer": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "issueDate": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "fileName": { "type": "string", "maxLength": 250 },
+        "fileType": { "type": "string", "maxLength": 80 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "issuer", "visible", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DeveloperExperience": {
+      "title": "DeveloperExperience",
+      "description": "Work experience entry for the developer profile.",
+      "type": "object",
+      "properties": {
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "duration": { "type": "string", "maxLength": 120 },
+        "responsibilities": { "type": "string", "maxLength": 2500 },
+        "skillsLearned": { "type": "string", "maxLength": 1000 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobTitle", "organization", "visible", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DeveloperSkill": {
+      "title": "DeveloperSkill",
+      "description": "Technical skill entry categorized by domain.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["ai", "apps", "web", "accounting", "data", "tools"]
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "level": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "name", "level", "visible", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DeveloperProject": {
+      "title": "DeveloperProject",
+      "description": "Portfolio project or achievement entry.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "projectUrl": { "type": "string", "maxLength": 500 },
+        "technologies": { "type": "array" },
+        "completionDate": { "type": "string", "maxLength": 64 },
+        "visible": { "type": "boolean" },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "visible", "ownerId", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user preferences and consented memory settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "language": { "type": "string", "enum": ["ar", "en", "auto"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "preferredAssistantId": { "type": "string", "enum": ["adam", "layan", "yousef", "noor", "alex"] },
+        "voiceSpeed": { "type": "number" },
+        "voicePitch": { "type": "number" },
+        "memoryConsent": { "type": "boolean" },
+        "saveHistory": { "type": "boolean" },
+        "memories": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "language", "theme", "preferredAssistantId", "memoryConsent", "saveHistory", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Saved user AI conversation session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "assistantId": { "type": "string", "enum": ["adam", "layan", "yousef", "noor", "alex"] },
+        "language": { "type": "string", "maxLength": 16 },
+        "preview": { "type": "string", "maxLength": 300 },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "assistantId", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Individual message inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string", "maxLength": 12000 },
+        "assistantId": { "type": "string", "maxLength": 32 },
+        "attachmentNames": { "type": "array" },
+        "actionType": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content", "createdAt"]
+    },
+    "UserTask": {
+      "title": "UserTask",
+      "description": "User task, schedule item, or accounting note created via voice or chat.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["task", "schedule", "accounting", "whatsapp", "email"] },
+        "dueDate": { "type": "string", "maxLength": 64 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "UserFileRecord": {
+      "title": "UserFileRecord",
+      "description": "Analyzed file or attachment metadata belonging to the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 6000 },
+        "storageUrl": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "WhatsappDraft": {
+      "title": "WhatsappDraft",
+      "description": "WhatsApp message draft prepared by voice or chat awaiting user approval.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientPhone": { "type": "string", "maxLength": 32 },
+        "messageText": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["draft", "opened_wa", "sent_cloud_api"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "messageText", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Admin role grant document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminMember" },
+      "description": "Admin authorization registry."
+    },
+    "/developerProfile/{profileId}": {
+      "schema": { "$ref": "DeveloperProfile" },
+      "description": "Public developer profile document ('main')."
+    },
+    "/developerQualifications/{qualId}": {
+      "schema": { "$ref": "DeveloperQualification" },
+      "description": "Developer academic qualifications."
+    },
+    "/developerCertificates/{certId}": {
+      "schema": { "$ref": "DeveloperCertificate" },
+      "description": "Developer training courses and certificates."
+    },
+    "/developerExperiences/{expId}": {
+      "schema": { "$ref": "DeveloperExperience" },
+      "description": "Developer work experiences."
+    },
+    "/developerSkills/{skillId}": {
+      "schema": { "$ref": "DeveloperSkill" },
+      "description": "Developer technical skills."
+    },
+    "/developerProjects/{projId}": {
+      "schema": { "$ref": "DeveloperProject" },
+      "description": "Developer portfolio projects and achievements."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserAccount" },
+      "description": "Private user settings and consented AI memory."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "User AI conversation metadata."
+    },
+    "/users/{userId}/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "ConversationMessage" },
+      "description": "Messages inside a user conversation."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "UserTask" },
+      "description": "User tasks, schedules, and accounting notes."
+    },
+    "/users/{userId}/files/{fileId}": {
+      "schema": { "$ref": "UserFileRecord" },
+      "description": "User uploaded/analyzed files metadata."
+    },
+    "/users/{userId}/whatsappDrafts/{draftId}": {
+      "schema": { "$ref": "WhatsappDraft" },
+      "description": "User WhatsApp message drafts requiring explicit approval."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ZENOVA | زينوفا",
+  "description": "ZENOVA (زينوفا) — Your Voice. Your Intelligence. Your World. Interactive bilingual AI personal assistant platform with Gemini Live voice, 5 specialized AI assistants, task automation, WhatsApp integration, Spatial XR mode, and a protected Developer Portfolio & Admin Panel by Ayman Abdo Ameen Nasr.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
